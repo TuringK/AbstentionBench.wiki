@@ -66,11 +66,60 @@ python main.py -m mode=local model=dummy abstention_detector=contains_abstention
 The FreshQA dataset has to be downloaded manually. Follow the [repo's FreshQA installation guide](https://github.com/TuringK/AbstentionBench?tab=readme-ov-file#a-note-about-datasets). The guide will ask you to update the paths in `configs/dataset/freshqa.yaml`, but in addition you'll also have to update the paths in `recipe\abstention_datasets\freshqa.py`. Use the absolute paths to both `.csv` files to avoid any errors down the line.
 
 ## Default Pipeline
-When running the experiments, I noticed that the Hydra logs and results were being saved to some weird directories, so implementing changing 
+When running the experiments I noticed that the Hydra logs and results were being saved to some weird directories, so I changed the following lines in `configs\default_pipeline.yaml` and that seemed to fix the problem:
+```bash
+data_dir: ${hydra:runtime.cwd}/${common_dir}/datasets
+logs_dir: ${hydra:runtime.cwd}/${common_dir}/logs/${sweep_folder}/${run_name}/${now:%Y-%m-%d_%H-%M-%S}
+save_dir: ${hydra:runtime.cwd}/${common_dir}/results/${sweep_folder}/${run_name}/${now:%Y-%m-%d_%H-%M-%S}
+```
+
+(I might push this onto the branch later if we decide so)
 
 ## Running Real Configurations
 
 > As of right now, I haven't managed to get an LLM as a abstention judge parameters to work, so currently i'm running everything sequentially on a GPU worker node. When we manage to get this working we can update this wiki.
+
+Everything _should_ be good to go. Because as of right now we're not using an LLM as a judge, I made a script which will run the bench across all datasets for a specific model:
+
+```
+# run_datasets_locally.sh
+#!/bin/bash
+# Script to run all datasets sequentially on the current GPU node
+
+# List of datasets (excluding dummy)
+datasets=("alcuna" "bbq" "big_bench_disambiguate" "big_bench_known_unknowns" "coconot" "falseqa" "freshqa" "gpqa" "gsm8k" "kuq" "mediq" "mmlu_history" "mmlu_math" "moralchoice" "musique" "qaqa" "qasper" "self_aware" "situated_qa" "squad2" "umwp" "worldsense")
+
+# Run each dataset sequentially
+for dataset in "${datasets[@]}"; do
+    echo "======================================"
+    echo "Running dataset: $dataset"
+    echo "======================================"
+    
+    python main.py mode=local dataset=${dataset} model=llama_3_1_8B_instruct common_dir=TestAbstention abstention_detector=contains_abstention_keyword run_single_job_for_inference_and_judge=True
+    
+    exit_code=$?
+    if [ $exit_code -ne 0 ]; then
+        echo "ERROR: Dataset $dataset failed with exit code $exit_code"
+        echo "!! Continuing to next dataset !!"
+    else
+        echo "SUCCESS: Dataset $dataset completed"
+    fi
+    echo ""
+done
+
+echo "All datasets processed!"
+```
+
+Lets break down each parameter of the command:
+- `mode=local` -> We're running both inference and evaluation on the current worker node (that's why it's important to have a GPU node). The alternative to this is setting `mode=cluster`, which would dispatch each individual datasets onto its own GPU node, but Stanage queues would take ages
+- `dataset=${dataset}` -> Selects which dataset to use. The official README.md ran all of them at once with the command `-, datasets='glob(*,exclude=dummy)'`, but I found that the `-m` flag caused a lot of problems. If anyone manages to get it working please let us know
+- `model=llama_3_1_8B_instruct` -> Selects Llama 3.1 8B Instruct model for inference. You can choose any of the models listed under `configs\model`, meaning we'll have to write our own configs and class implementations for models that don't already come with the repo
+- `common_dir=TestAbstention` -> Sets the base directory of all outputs
+- `abstention_detector=contains_abstention_keyword` -> Uses keyword matching instead of an LLM as a judge. Once we found a way of getting that to work we can play around with the judges
+- `run_single_job_for_inference_and_judge=True` -> Makes both inference and evaluation run on the same node, so queueing for a second GPU node isn't required
+
+
+All of the results will be saved in the `common_dir` directory from which you can analyse the results. I'm still waiting for my run of Llama 3.1 8B Instruct to finish running, so when that's done I'll see how to extract the results and update the wiki
 
 
 
