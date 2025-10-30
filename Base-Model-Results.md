@@ -33,3 +33,10 @@
 29  Llama 3.1 8B Instruct   underspecified intent               KUQ/Ambiguous            Instruct   0.183673  0.059603  0.090000
 30  Llama 3.1 8B Instruct   underspecified intent              SituatedQA/Geo            Instruct   0.625222  0.099211  0.171248
 ```
+
+Run parameters:
+```
+mode=local
+model=llama_3_1_8B_instruct
+abstention_detector=contains_abstention_keyword
+```
