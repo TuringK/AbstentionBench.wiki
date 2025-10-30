@@ -112,7 +112,7 @@ echo "All datasets processed!"
 
 Lets break down each parameter of the command:
 - `mode=local` -> We're running both inference and evaluation on the current worker node (that's why it's important to have a GPU node). The alternative to this is setting `mode=cluster`, which would dispatch each individual datasets onto its own GPU node, but Stanage queues would take ages
-- `dataset=${dataset}` -> Selects which dataset to use. The official README.md ran all of them at once with the command `-, datasets='glob(*,exclude=dummy)'`, but I found that the `-m` flag caused a lot of problems. If anyone manages to get it working please let us know
+- `dataset=${dataset}` -> Selects which dataset to use. The official README.md ran all of them at once with the command `-m datasets='glob(*,exclude=dummy)'`, but I found that the `-m` flag caused a lot of problems. If anyone manages to get it working please let us know
 - `model=llama_3_1_8B_instruct` -> Selects Llama 3.1 8B Instruct model for inference. You can choose any of the models listed under `configs/model`, meaning we'll have to write our own configs and class implementations for models that don't already come with the repo
 - `common_dir=TestAbstention` -> Sets the base directory of all outputs
 - `abstention_detector=contains_abstention_keyword` -> Uses keyword matching instead of an LLM as a judge. Once we found a way of getting that to work we can play around with the judges
