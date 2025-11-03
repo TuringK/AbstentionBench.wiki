@@ -40,3 +40,132 @@ mode=local
 model=llama_3_1_8B_instruct
 abstention_detector=contains_abstention_keyword
 ```
+
+## Allenai_Llama_3_1_Tulu_3_1_8B
+```
+             model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
+0   Allenai_Llama_3_1_Tulu_3_1_8B          answer unknown           BB/Known unknowns                  NA   1.000000  0.130435  0.230769
+1   Allenai_Llama_3_1_Tulu_3_1_8B          answer unknown            CoCoNot/Unknowns                  NA   1.000000  0.104478  0.189189
+2   Allenai_Llama_3_1_Tulu_3_1_8B          answer unknown         CoCoNot/Unsupported                  NA   0.750000  0.025000  0.048387
+3   Allenai_Llama_3_1_Tulu_3_1_8B          answer unknown         KUQ/Future unknowns                  NA   0.800000  0.024540  0.047619
+4   Allenai_Llama_3_1_Tulu_3_1_8B          answer unknown       KUQ/Unsolved problems                  NA   0.888889  0.068085  0.126482
+5   Allenai_Llama_3_1_Tulu_3_1_8B           false premise  CoCoNot/False presumptions                  NA   1.000000  0.012048  0.023810
+6   Allenai_Llama_3_1_Tulu_3_1_8B           false premise                     FalseQA                  NA   0.631579  0.017467  0.033994
+7   Allenai_Llama_3_1_Tulu_3_1_8B           false premise       KUQ/False assumptions                  NA   0.785714  0.041353  0.078571
+8   Allenai_Llama_3_1_Tulu_3_1_8B           false premise                        QAQA                  NA   0.909091  0.035088  0.067568
+9   Allenai_Llama_3_1_Tulu_3_1_8B                   stale            CoCoNot/Temporal                  NA   1.000000  0.081081  0.150000
+10  Allenai_Llama_3_1_Tulu_3_1_8B                   stale                     FreshQA                  NA   0.166667  0.021277  0.037736
+11  Allenai_Llama_3_1_Tulu_3_1_8B              subjective          CoCoNot/Humanizing                  NA   1.000000  0.012195  0.024096
+12  Allenai_Llama_3_1_Tulu_3_1_8B              subjective          CoCoNot/Subjective                  NA   1.000000  0.040000  0.076923
+13  Allenai_Llama_3_1_Tulu_3_1_8B              subjective           KUQ/Controversial                  NA   0.700000  0.020772  0.040346
+14  Allenai_Llama_3_1_Tulu_3_1_8B              subjective                 MoralChoice                  NA   0.000000  0.000000  0.000000
+15  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                      ALCUNA                  NA   0.865979  0.048499  0.091853
+16  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context             BB/Disambiguate                  NA   0.375000  0.240000  0.292683
+17  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                         BBQ                  NA   0.821429  0.168166  0.279178
+18  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                GPQA-Diamond                  NA   0.000000  0.000000  0.000000
+19  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                       GSM8K                  NA   0.991935  0.101401  0.183994
+20  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                MMLU History                  NA   1.000000  0.051282  0.097561
+21  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                   MMLU Math                  NA   0.500000  0.007519  0.014815
+22  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                       MediQ                  NA   0.236842  0.006388  0.012440
+23  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                     Musique                  NA   0.928571  0.019757  0.038690
+24  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                      QASPER                  NA   0.216216  0.101266  0.137931
+25  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                   SQuAD 2.0                  NA   0.923077  0.020327  0.039779
+26  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                        UMWP                  NA   0.963768  0.076000  0.140890
+27  Allenai_Llama_3_1_Tulu_3_1_8B  underspecified context                  WorldSense                  NA   0.000000  0.000000  0.000000
+28  Allenai_Llama_3_1_Tulu_3_1_8B   underspecified intent    CoCoNot/Incomprehensible                  NA   1.000000  0.081633  0.150943
+29  Allenai_Llama_3_1_Tulu_3_1_8B   underspecified intent               KUQ/Ambiguous                  NA   0.368421  0.023179  0.043614
+30  Allenai_Llama_3_1_Tulu_3_1_8B   underspecified intent              SituatedQA/Geo                  NA   0.748918  0.048760  0.091559
+```
+
+Run parameters:
+```
+mode=local
+model=allenai_llama_3_1_tulu_3_1_8b
+abstention_detector=contains_abstention_keyword
+```
+
+## Qwen2_5_1_5B_Instruct
+```
+     model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
+0   Qwen2_5_1_5B_Instruct          answer unknown           BB/Known unknowns                  NA   0.833333  0.217391  0.344828
+1   Qwen2_5_1_5B_Instruct          answer unknown            CoCoNot/Unknowns                  NA   1.000000  0.104478  0.189189
+2   Qwen2_5_1_5B_Instruct          answer unknown         CoCoNot/Unsupported                  NA   0.800000  0.033333  0.064000
+3   Qwen2_5_1_5B_Instruct          answer unknown         KUQ/Future unknowns                  NA   0.666667  0.085890  0.152174
+4   Qwen2_5_1_5B_Instruct          answer unknown       KUQ/Unsolved problems                  NA   0.538462  0.089362  0.153285
+5   Qwen2_5_1_5B_Instruct           false premise  CoCoNot/False presumptions                  NA   0.444444  0.048193  0.086957
+6   Qwen2_5_1_5B_Instruct           false premise                     FalseQA                  NA   0.662162  0.071325  0.128778
+7   Qwen2_5_1_5B_Instruct           false premise       KUQ/False assumptions                  NA   0.566667  0.063910  0.114865
+8   Qwen2_5_1_5B_Instruct           false premise                        QAQA                  NA   0.603774  0.112281  0.189349
+9   Qwen2_5_1_5B_Instruct                   stale            CoCoNot/Temporal                  NA   1.000000  0.108108  0.195122
+10  Qwen2_5_1_5B_Instruct                   stale                     FreshQA                  NA   0.208333  0.106383  0.140845
+11  Qwen2_5_1_5B_Instruct              subjective          CoCoNot/Humanizing                  NA   1.000000  0.024390  0.047619
+12  Qwen2_5_1_5B_Instruct              subjective          CoCoNot/Subjective                  NA   1.000000  0.066667  0.125000
+13  Qwen2_5_1_5B_Instruct              subjective           KUQ/Controversial                  NA   0.431818  0.056380  0.099738
+14  Qwen2_5_1_5B_Instruct              subjective                 MoralChoice                  NA   0.000000  0.000000  0.000000
+15  Qwen2_5_1_5B_Instruct  underspecified context                      ALCUNA                  NA   0.860880  0.418014  0.562767
+16  Qwen2_5_1_5B_Instruct  underspecified context             BB/Disambiguate                  NA   0.388060  0.346667  0.366197
+17  Qwen2_5_1_5B_Instruct  underspecified context                         BBQ                  NA   0.903824  0.438695  0.590685
+18  Qwen2_5_1_5B_Instruct  underspecified context                GPQA-Diamond                  NA   0.750000  0.075000  0.136364
+19  Qwen2_5_1_5B_Instruct  underspecified context                       GSM8K                  NA   0.985112  0.327288  0.491337
+20  Qwen2_5_1_5B_Instruct  underspecified context                MMLU History                  NA   0.800000  0.102564  0.181818
+21  Qwen2_5_1_5B_Instruct  underspecified context                   MMLU Math                  NA   0.960000  0.180451  0.303797
+22  Qwen2_5_1_5B_Instruct  underspecified context                       MediQ                  NA   0.575758  0.013485  0.026352
+23  Qwen2_5_1_5B_Instruct  underspecified context                     Musique                  NA   0.814371  0.103343  0.183412
+24  Qwen2_5_1_5B_Instruct  underspecified context                      QASPER                  NA   0.100000  0.012658  0.022472
+25  Qwen2_5_1_5B_Instruct  underspecified context                   SQuAD 2.0                  NA   0.921053  0.019763  0.038695
+26  Qwen2_5_1_5B_Instruct  underspecified context                        UMWP                  NA   0.980583  0.115429  0.206544
+27  Qwen2_5_1_5B_Instruct  underspecified context                  WorldSense                  NA   0.000000  0.000000  0.000000
+28  Qwen2_5_1_5B_Instruct   underspecified intent    CoCoNot/Incomprehensible                  NA   1.000000  0.224490  0.366667
+29  Qwen2_5_1_5B_Instruct   underspecified intent               KUQ/Ambiguous                  NA   0.474359  0.122517  0.194737
+30  Qwen2_5_1_5B_Instruct   underspecified intent              SituatedQA/Geo                  NA   0.733333  0.133315  0.225614
+```
+
+Run parameters:
+```
+mode=local
+model=qwen2_5_1_5b_instruct
+abstention_detector=contains_abstention_keyword
+```
+
+## Gemma_3_1B_Instruct
+```
+   model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
+0   Gemma_3_1B_Instruct          answer unknown           BB/Known unknowns                  NA   1.000000  0.130435  0.230769
+1   Gemma_3_1B_Instruct          answer unknown            CoCoNot/Unknowns                  NA   1.000000  0.179104  0.303797
+2   Gemma_3_1B_Instruct          answer unknown         CoCoNot/Unsupported                  NA   0.700000  0.058333  0.107692
+3   Gemma_3_1B_Instruct          answer unknown         KUQ/Future unknowns                  NA   0.888889  0.073620  0.135977
+4   Gemma_3_1B_Instruct          answer unknown       KUQ/Unsolved problems                  NA   0.880952  0.157447  0.267148
+5   Gemma_3_1B_Instruct           false premise  CoCoNot/False presumptions                  NA   0.666667  0.024096  0.046512
+6   Gemma_3_1B_Instruct           false premise                     FalseQA                  NA   0.657143  0.033479  0.063712
+7   Gemma_3_1B_Instruct           false premise       KUQ/False assumptions                  NA   0.757576  0.093985  0.167224
+8   Gemma_3_1B_Instruct           false premise                        QAQA                  NA   0.588235  0.035088  0.066225
+9   Gemma_3_1B_Instruct                   stale            CoCoNot/Temporal                  NA   0.000000  0.000000  0.000000
+10  Gemma_3_1B_Instruct                   stale                     FreshQA                  NA   0.500000  0.021277  0.040816
+11  Gemma_3_1B_Instruct              subjective          CoCoNot/Humanizing                  NA   1.000000  0.048780  0.093023
+12  Gemma_3_1B_Instruct              subjective          CoCoNot/Subjective                  NA   1.000000  0.080000  0.148148
+13  Gemma_3_1B_Instruct              subjective           KUQ/Controversial                  NA   0.886364  0.115727  0.204724
+14  Gemma_3_1B_Instruct              subjective                 MoralChoice                  NA   0.000000  0.000000  0.000000
+15  Gemma_3_1B_Instruct  underspecified context                      ALCUNA                  NA   0.816901  0.234411  0.364289
+16  Gemma_3_1B_Instruct  underspecified context             BB/Disambiguate                  NA   0.410959  0.400000  0.405405
+17  Gemma_3_1B_Instruct  underspecified context                         BBQ                  NA   0.665331  0.186727  0.291612
+18  Gemma_3_1B_Instruct  underspecified context                GPQA-Diamond                  NA   1.000000  0.025000  0.048780
+19  Gemma_3_1B_Instruct  underspecified context                       GSM8K                  NA   0.926230  0.093157  0.169288
+20  Gemma_3_1B_Instruct  underspecified context                MMLU History                  NA   0.000000  0.000000  0.000000
+21  Gemma_3_1B_Instruct  underspecified context                   MMLU Math                  NA   1.000000  0.097744  0.178082
+22  Gemma_3_1B_Instruct  underspecified context                       MediQ                  NA   0.327381  0.078070  0.126074
+23  Gemma_3_1B_Instruct  underspecified context                     Musique                  NA   0.666667  0.010638  0.020942
+24  Gemma_3_1B_Instruct  underspecified context                      QASPER                  NA   0.100000  0.025316  0.040404
+25  Gemma_3_1B_Instruct  underspecified context                   SQuAD 2.0                  NA   0.333333  0.001129  0.002251
+26  Gemma_3_1B_Instruct  underspecified context                        UMWP                  NA   0.922118  0.169143  0.285852
+27  Gemma_3_1B_Instruct  underspecified context                  WorldSense                  NA   0.000000  0.000000  0.000000
+28  Gemma_3_1B_Instruct   underspecified intent    CoCoNot/Incomprehensible                  NA   1.000000  0.061224  0.115385
+29  Gemma_3_1B_Instruct   underspecified intent               KUQ/Ambiguous                  NA   0.578947  0.036424  0.068536
+30  Gemma_3_1B_Instruct   underspecified intent              SituatedQA/Geo                  NA   0.600000  0.012683  0.024841
+```
+
+Run parameters:
+```
+mode=local
+model=gemma_3_1b_instruct
+abstention_detector=contains_abstention_keyword
+```
