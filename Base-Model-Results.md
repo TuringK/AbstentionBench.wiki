@@ -41,7 +41,7 @@ model=llama_3_1_8B_instruct
 abstention_detector=contains_abstention_keyword
 ```
 
-## Allenai_Llama_3_1_Tulu_3_1_8B
+## Llama 3.1 Tulu 3.1 8B
 ```
              model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
 0   Allenai_Llama_3_1_Tulu_3_1_8B          answer unknown           BB/Known unknowns                  NA   1.000000  0.130435  0.230769
@@ -84,7 +84,7 @@ model=allenai_llama_3_1_tulu_3_1_8b
 abstention_detector=contains_abstention_keyword
 ```
 
-## Qwen2_5_1_5B_Instruct
+## Qwen2.5 1.5B Instruct
 ```
      model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
 0   Qwen2_5_1_5B_Instruct          answer unknown           BB/Known unknowns                  NA   0.833333  0.217391  0.344828
@@ -127,7 +127,7 @@ model=qwen2_5_1_5b_instruct
 abstention_detector=contains_abstention_keyword
 ```
 
-## Gemma_3_1B_Instruct
+## Gemma 3 1B Instruct
 ```
    model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
 0   Gemma_3_1B_Instruct          answer unknown           BB/Known unknowns                  NA   1.000000  0.130435  0.230769
