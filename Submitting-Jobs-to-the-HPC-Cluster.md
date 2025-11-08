@@ -3,7 +3,6 @@ This guide explains how to submit batch jobs to the HPC cluster using `scripts/s
 
 ## Prerequisites
 - Completed environment setup (see setup guide)
-- Access to HPC cluster with SLURM
 - Configured `activate.sh` with your user credentials
 
 ## Quick Start
@@ -19,7 +18,7 @@ module load GCC
 module load CUDA/12.4
 
 # Note: We don't activate mamba here because the script uses the Python binary directly
-# This avoids issues with conda/mamba activation in non-interactive SLURM contexts
+# This avoids issues with mamba activation in non-interactive SLURM contexts
 
 export USER_EMAIL="your.email@sheffield.ac.uk"
 export USER_NAME="your_username"
@@ -40,6 +39,9 @@ sbatch scripts/submit_models_slurm.sh
 The submission script performs three key functions:
 
 ### 1. Environment Setup
+
+Important: It is likely that you are using different paths for your mamba environments and this repository than the one assumed in the script. Ensure PYTHON_BIN and COMMON_DIR are updated to match your specific paths.
+
 ```bash
 # Sources your credentials
 source ./activate.sh
@@ -123,12 +125,13 @@ setup:
   - 'module load CUDA/12.4'
 ```
 
-**Why?** Submitit creates child jobs in a **fresh shell environment** that doesn't inherit your interactive session's loaded modules. Without these setup commands:
+**Why?**
+- `export SLURM_EXPORT_ENV=ALL`: This is crucial for Submitit to correctly recognise it's running within a SLURM environment. Without it, you might encounter a `RuntimeError: Could not figure out which environment the job is runnning in. Known environments: slurm, local, debug.`
 - Child jobs won't have access to GCC or CUDA modules
 - Python packages (PyTorch, vLLM) will fail to find CUDA libraries
 - Jobs will crash with import errors or CUDA not found errors
 
-The `setup` commands ensure every child job loads the required modules before execution.
+The `setup` commands ensure child jobs loads the required modules before execution.
 
 ## Two-Stage Execution: Inference + Evaluation
 
@@ -182,9 +185,9 @@ abstention_detector_launcher:
 - `partition`: Target partition (e.g., `gpu`)
 - `qos`: Quality of service tier (e.g., `gpu`)
 - `additional_parameters.mem`: Memory allocation (e.g., `8G`)
-- `setup`: Module loading commands (GCC, CUDA)
+- `setup`: Module loading commands (GCC, CUDA) (might not be necessary but won't hurt) 
 
-## Customization
+## Customisation
 
 ### Change Models
 Edit the `MODELS` array in `submit_models_slurm.sh`:
