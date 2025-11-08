@@ -40,7 +40,7 @@ The submission script performs three key functions:
 
 ### 1. Environment Setup
 
-Important: It is likely that you are using different paths for your mamba environments and this repository than the one assumed in the script. Ensure PYTHON_BIN and COMMON_DIR are updated to match your specific paths.
+Important: It is likely that you are using different paths for your mamba environments and this repository than the one assumed in the script. Ensure `PYTHON_BIN` and `COMMON_DIR` are updated to match your specific paths.
 
 ```bash
 # Sources your credentials
