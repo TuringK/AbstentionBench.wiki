@@ -199,6 +199,13 @@ MODELS=(
 )
 ```
 
+### Change Datasets
+Edit the `DATASETS` param in `submit_models_slurm.sh`:
+
+```bash
+DATASETS=alcuna,bbq,freshqa
+```
+
 ### Change Judge Model
 Modify the `JUDGE` variable:
 
