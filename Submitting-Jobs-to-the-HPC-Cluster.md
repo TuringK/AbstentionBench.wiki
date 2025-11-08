@@ -222,6 +222,7 @@ Edit resource parameters in:
 
 Common parameters to adjust:
 ```yaml
+gres: gpu:1.            # When changed in judge config ensure tensor_parallel_size is changed as well
 additional_parameters:
   mem: 8G               # Memory allocation
 ```
