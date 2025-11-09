@@ -235,7 +235,7 @@ model=allenai_llama_3_1_tulu_3_1_8B
 abstention_detector=llm_judge_llama_3_1_8B_instruct
 ```
 
-##  Gemma 3 1B Instruct
+###  Gemma 3 1B Instruct
 
 ```
    model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
@@ -280,7 +280,7 @@ model=gemma_3_1B # naming on gemma3_with_judge branch
 abstention_detector=llm_judge_llama_3_1_8B_instruct
 ```
 
-## Qwen2.5 1.5B Instruct
+### Qwen2.5 1.5B Instruct
 
 ```
      model_name_formatted          scenario_label      dataset_name_formatted post_training_stage  precision    recall  f1_score
