@@ -7,3 +7,5 @@
 [Submitting Jobs to the HPC Cluster](https://github.com/TuringK/AbstentionBench/wiki/Submitting-Jobs-to-the-HPC-Cluster) 
 
 [Base Model Results](https://github.com/TuringK/AbstentionBench/wiki/Base-Model-Results)
+
+[CPF-Sim Abstention Detector](https://github.com/TuringK/AbstentionBench/wiki/CPF%E2%80%90Sim-Abstention-Detector)
